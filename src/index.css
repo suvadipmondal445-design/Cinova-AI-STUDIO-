@@ -1,0 +1,119 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+@source "../node_modules/@devbrock/comic-ui/dist/**/*.{js,cjs,mjs}";
+@import "@devbrock/comic-ui/styles.css";
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --color-ink: hsl(var(--ink-black));
+  --color-hero-red: hsl(var(--hero-red));
+  --color-hero-blue: hsl(var(--hero-blue));
+  --color-hero-yellow: hsl(var(--hero-yellow));
+  --color-gamma-green: hsl(var(--gamma-green));
+  --color-mutant-purple: hsl(var(--mutant-purple));
+  --color-cosmic-orange: hsl(var(--cosmic-orange));
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: "Outfit", system-ui, -apple-system, sans-serif;
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: "Bangers", Impact, sans-serif;
+    letter-spacing: 0.03em;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  button:not(:disabled),
+  a[href],
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: 3px solid hsl(var(--hero-blue));
+    outline-offset: 2px;
+  }
+}
+
+.comic-wordmark {
+  font-family: "Bangers", Impact, sans-serif;
+  letter-spacing: 0.06em;
+  text-shadow: 2px 2px 0 hsl(var(--ink-black));
+}
+
+.dark .comic-wordmark {
+  text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.9);
+}
+
+.cinova-halftone-subtle {
+  background-image: radial-gradient(hsl(var(--ink-black) / 0.1) 1.25px, transparent 1.25px);
+  background-size: 14px 14px;
+}
+
+.dark .cinova-halftone-subtle {
+  background-image: radial-gradient(hsl(var(--hero-yellow) / 0.08) 1.25px, transparent 1.25px);
+  background-size: 14px 14px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.comic-segment-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+  gap: 0.625rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

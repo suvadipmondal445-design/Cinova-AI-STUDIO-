@@ -1,0 +1,6 @@
+{
+  "name": "CINOVA",
+  "description": "Decode. Discover. Understand. Indian corporate identity decoder for CINs and LLPINs with grounded Company Intelligence, PDF reports, and CINOVA Copilot.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
